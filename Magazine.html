@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир Журналов - Главная</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .featured-article {
+            height: 400px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .article-card {
+            transition: transform 0.3s;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .category-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+        }
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+        .social-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #6c757d;
+            transition: color 0.3s;
+        }
+        .social-icon:hover {
+            color: #007bff;
+        }
+        .subscribe-form {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+        }
+        .hero-btn {
+            margin: 10px;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #007bff;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-journal"></i> Мир Журналов
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Главная</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            Категории
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Мода</a></li>
+                            <li><a class="dropdown-item" href="#">Технологии</a></li>
+                            <li><a class="dropdown-item" href="#">Путешествия</a></li>
+                            <li><a class="dropdown-item" href="#">Здоровье</a></li>
+                            <li><a class="dropdown-item" href="#">Еда</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Контакты</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Поиск...">
+                    <button class="btn btn-outline-light" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция с фоновым изображением -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-4 fw-bold">Добро пожаловать в Мир Журналов</h1>
+                    <p class="lead">Откройте для себя увлекательные статьи, последние новости и уникальные материалы на самые разные темы</p>
+                    <div class="mt-4">
+                        <a href="#articles" class="btn btn-primary btn-lg hero-btn">Читать статьи</a>
+                        <a href="#subscribe" class="btn btn-outline-light btn-lg hero-btn">Подписаться</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Главная featured статья -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4 border-0">
+                    <span class="badge bg-danger category-badge">Технологии</span>
+                    <img src="https://images.unsplash.com/photo-1677442135135-416f8aa26a5b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80" class="card-img-top featured-article" alt="Искусственный интеллект">
+                    <div class="card-body">
+                        <h2 class="card-title">Будущее искусственного интеллекта: что нас ждет в 2023 году</h2>
+                        <p class="card-text">Искусственный интеллект продолжает трансформировать нашу жизнь. В этой статье мы рассмотрим самые ожидаемые технологические тенденции в области ИИ, которые повлияют на бизнес, здравоохранение и повседневную жизнь.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="author-info d-flex align-items-center">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&q=80" class="rounded-circle author-avatar me-2" alt="Алексей Петров">
+                                <div>
+                                    <span>Алексей Петров</span>
+                                    <span class="text-muted d-block">15 марта 2023</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-primary">Читать далее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Боковая панель с популярными статьями -->
+            <div class="col-md-4">
+                <div class="sidebar-section">
+                    <h4 class="border-bottom pb-2">Популярные статьи</h4>
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Топ-10 трендов моды весны 2023</h6>
+                                <small class="text-muted">3 дня назад</small>
+                            </div>
+                            <small class="text-muted">Мода</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Как сохранить здоровье в условиях мегаполиса</h6>
+                                <small class="text-muted">5 дней назад</small>
+                            </div>
+                            <small class="text-muted">Здоровье</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Лучшие направления для путешествий в этом году</h6>
+                                <small class="text-muted">1 неделю назад</small>
+                            </div>
+                            <small class="text-muted">Путешествия</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Рецепты здорового питания на каждый день</h6>
+                                <small class="text-muted">2 недели назад</small>
+                            </div>
+                            <small class="text-muted">Еда</small>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Подписка на рассылку -->
+                <div class="sidebar-section subscribe-form" id="subscribe">
+                    <h4>Подпишитесь на нашу рассылку</h4>
+                    <p>Получайте самые свежие статьи прямо на вашу почту</p>
+                    <form>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Ваш email">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сетка статей -->
+    <div class="container mt-4" id="articles">
+        <h3 class="section-title">Последние статьи</h3>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <!-- Статья 1 -->
+            <div class="col">
+                <div class="card h-100 article-card">
+                    <span class="badge bg-success category-badge">Путешествия</span>
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Восточная Европа" height="200">
+                    <div class="card-body">
+                        <h5 class="card-title">Скрытые жемчужины Восточной Европы</h5>
+                        <p class="card-text">Откройте для себя малоизвестные, но невероятно красивые места Восточной Европы, которые стоит посетить в этом году.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <small class="text-muted">12 марта 2023</small>
+                        <small class="text-muted"><i class="bi bi-eye"></i> 1.5K</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Статья 2 -->
+            <div class="col">
+                <div class="card h-100 article-card">
+                    <span class="badge bg-info category-badge">Здоровье</span>
+                    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Ментальное здоровье" height="200">
+                    <div class="card-body">
+                        <h5 class="card-title">10 ежедневных привычек для улучшения ментального здоровья</h5>
+                        <p class="card-text">Простые, но эффективные привычки, которые помогут сохранить психическое здоровье в условиях стресса современной жизни.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <small class="text-muted">10 марта 2023</small>
+                        <small class="text-muted"><i class="bi bi-eye"></i> 2.3K</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Статья 3 -->
+            <div class="col">
+                <div class="card h-100 article-card">
+                    <span class="badge bg-warning category-badge">Еда</span>
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Веганские рецепты" height="200">
+                    <div class="card-body">
+                        <h5 class="card-title">Веганские рецепты, которые понравятся всем</h5>
+                        <p class="card-text">Вкусные и питательные блюда без продуктов животного происхождения, которые оценят даже убежденные мясоеды.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <small class="text-muted">8 марта 2023</small>
+                        <small class="text-muted"><i class="bi bi-eye"></i> 1.8K</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Статья 4 -->
+            <div class="col">
+                <div class="card h-100 article-card">
+                    <span class="badge bg-primary category-badge">Технологии</span>
+                    <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Смартфоны" height="200">
+                    <div class="card-body">
+                        <h5 class="card-title">Обзор новых смартфонов 2023 года</h5>
+                        <p class="card-text">Сравнительный анализ флагманских моделей ведущих производителей и советы по выбору оптимального устройства.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <small class="text-muted">5 марта 2023</small>
+                        <small class="text-muted"><i class="bi bi-eye"></i> 3.1K</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Статья 5 -->
+            <div class="col">
+                <div class="card h-100 article-card">
+                    <span class="badge bg-danger category-badge">Мода</span>
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Устойчивая мода" height="200">
+                    <div class="card-body">
+                        <h5 class="card-title">Устойчивая мода: тренды и перспективы</h5>
+                        <p class="card-text">Как индустрия моды движется в сторону экологичности и что могут сделать потребители для поддержки этого тренда.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <small class="text-muted">3 марта 2023</small>
+                        <small class="text-muted"><i class="bi bi-eye"></i> 2.7K</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Статья 6 -->
+            <div class="col">
+                <div class="card h-100 article-card">
+                    <span class="badge bg-success category-badge">Путешествия</span>
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Бюджетные путешествия" height="200">
+                    <div class="card-body">
+                        <h5 class="card-title">Как путешествовать с минимальным бюджетом</h5>
+                        <p class="card-text">Проверенные советы и лайфхаки для тех, кто хочет увидеть мир, не тратя при этом целое состояние.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <small class="text-muted">1 марта 2023</small>
+                        <small class="text-muted"><i class="bi bi-eye"></i> 2.5K</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пагинация -->
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#">Назад</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Вперед</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-white mt-5 py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Мир Журналов</h5>
+                    <p>Самые актуальные и интересные статьи на различные темы: технологии, мода, путешествия, здоровье и многое другое.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Разделы</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Мода</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Технологии</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Путешествия</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Здоровье</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Еда</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Компания</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">О нас</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Контакты</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Вакансии</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Реклама</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Подписка на рассылку</h5>
+                    <p>Будьте в курсе новых публикаций, подпишитесь на нашу рассылку</p>
+                    <form>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Ваш email">
+                            <button class="btn btn-primary" type="submit">Подписаться</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 Мир Журналов. Все права защищены.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Политика конфиденциальности</a>
+                    <a href="#" class="text-white text-decoration-none">Условия использования</a>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Читающий человек" class="img-fluid rounded" style="max-height: 200px;">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
